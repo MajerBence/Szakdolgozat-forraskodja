@@ -123,14 +123,8 @@ void operation_finished(void)
 
 void operation_ended_with_error(void)
 {
-	for (uint8_t i = 0; i < 13; i++)
-	{
-		user_red_led_toggle();
-		_delay_ms(300);
-	}
-	user_green_led_on();
-	user_yellow_led_on();
-	user_red_led_off();
+	user_red_led_toggle();
+	_delay_ms(400);
 }
 
 
@@ -280,45 +274,52 @@ void motor_start_operation(void)
 				}
 				break;
 			case(RUN):
-				
-				if(motor_error_handler())
+				ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
 				{
-					motor_pulsegeneration_stop();
-					error_occured = true;
-					break;
-				}
+					if(motor_error_handler())
+					{
+						motor_pulsegeneration_stop();
+						error_occured = true;
+						break;
+					}
 
-				if (completed_steps == motor.calculated_steps[motor_step_index])
-				{
-					motor_pulsegeneration_stop();
-					sent_steps_finished_flag = 1;
-				}
+					if (completed_steps >= motor.calculated_steps[motor_step_index])
+					{
+						motor_pulsegeneration_stop();
+						sent_steps_finished_flag = 1;
+					}
 
-				if (sent_steps_finished_flag)		
-				{
-					waite_position_led();
-					motor_state = WAIT;	
-					motor_step_index++;
-					motor_display_current_step++;
+					if (sent_steps_finished_flag)
+					{
+						waite_position_led();
+						motor_state = WAIT;
+						motor_step_index++;
+						motor_display_current_step++;
 
-					completed_steps = 0;
-					sent_steps_finished_flag = 0;
+						completed_steps = 0;
+						sent_steps_finished_flag = 0;
+					}
 				}
-				
 				break;
 		}	
 	}
-	while ((motor_step_index != encoder_current_position) && !error_occured);
+	while ((motor_step_index != encoder_current_position) && (!error_occured));
 
 	if (error_occured)
 	{
-		operation_ended_with_error();
+		do 
+		{
+			operation_ended_with_error();
+		} while (!(is_stop_pushbutton_pressed()));
+		
 	}
 	else
 	{
 		operation_finished();
 	}
 
+
+	default_position_led();
 	encoder_flush_reading();
 	motor_step_index = 0;
 	completed_steps = 0;
@@ -327,13 +328,20 @@ void motor_start_operation(void)
 
 
 
+void debugg_porpouse()
+{
+	motor_latch_enable();
+	_delay_ms(500);
+	motor_pulsegeneration_start();
+}
+
 
 
 ISR(TCA0_CMP0_vect)
 {
 	TCA0.SINGLE.INTFLAGS = TCA_SINGLE_CMP0_bm;
 	completed_steps++;
-	//step_counter_for_error_handler++;
+	step_counter_for_error_handler++;
 	
 }
 

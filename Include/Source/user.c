@@ -25,6 +25,6 @@ void user_interface_init(void)
 
 ISR(PORTD_PORT_vect)
 {
-	pushbutton_value = VPORTD.INTFLAGS;
+	pushbutton_value |= VPORTD.INTFLAGS;
 	VPORTD.INTFLAGS = BTN_VALUE_FLUSH;
 }

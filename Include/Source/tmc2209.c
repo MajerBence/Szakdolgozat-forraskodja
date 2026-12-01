@@ -69,8 +69,6 @@ void tmc_write(uint8_t tmc_address, tmc2209_registers_t register_name, uint32_t 
 	}
 }
 
-
-
 uint32_t tmc_read(uint8_t tmc_address, tmc2209_registers_t register_name)
 {	
 	uint8_t forwarding_data[4] =
@@ -90,20 +88,29 @@ uint32_t tmc_read(uint8_t tmc_address, tmc2209_registers_t register_name)
 		uart_write(forwarding_data[i]);
 	}
 
-	rx_index = 0;
-
-	_delay_ms(20);
+	while(rx_index != 12);
 	
 	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
 	{
-		if ((recived_data_buffer[3] == SYNC_DATA)		&& 
-			(recived_data_buffer[4] == MASTER_ADDRES)	&& 
-			(recived_data_buffer[5] == register_name))
+		uint8_t recived_crc_for_compare = recived_data_buffer[11];
+		uint8_t tmc_reply_data[8];
+
+		for (uint8_t i = 0; i < 8; i++)
 		{
-			decoded_data =	(uint32_t)recived_data_buffer[6] << 24 |
-							(uint32_t)recived_data_buffer[7] << 16 |
-							(uint32_t)recived_data_buffer[8] << 8  |
-							(uint32_t)recived_data_buffer[9];
+			tmc_reply_data[i] = recived_data_buffer[4+i];
+		}
+
+		swuart_calcCRC(tmc_reply_data,8);
+
+		if ((tmc_reply_data[0] == SYNC_DATA)		&& 
+			(tmc_reply_data[1] == MASTER_ADDRES)	&& 
+			(tmc_reply_data[2] == register_name)	&&
+			(tmc_reply_data[7] == recived_crc_for_compare))
+		{
+			decoded_data =	(uint32_t)tmc_reply_data[3] << 24 |
+							(uint32_t)tmc_reply_data[4] << 16 |
+							(uint32_t)tmc_reply_data[5] << 8  |
+							(uint32_t)tmc_reply_data[6];
 		}
 	}
 	return decoded_data;
@@ -116,8 +123,7 @@ ISR(USART2_RXC_vect)
 	uint8_t buffer_read = USART2.RXDATAL;		//we need to read the RXDATAL to clear interrupt flag!
 	if(rx_index < RX_BUFFER_SIZE)
 	{
-		recived_data_buffer[rx_index] = USART2.RXDATAL;
+		recived_data_buffer[rx_index] = buffer_read;
 		rx_index++;
 	}
-	
 }
