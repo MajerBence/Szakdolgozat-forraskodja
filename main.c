@@ -17,10 +17,7 @@
 uint32_t microstep_set_from_softwer  = 0x0181;			//385
 uint32_t native_256_microstep_enable = 0x10010053;		//268501075
 //////////////////////////////////////////////////////////////////////////
-uint32_t kacsi = 0;
-volatile uint16_t test_stallguard = 0;
 
-extern uint8_t encoder_current_position;
 
 int main(void)
 {
@@ -44,10 +41,7 @@ int main(void)
 	//Enable global interrupt
 	sei();
 
-
-
 	//Write in the required parameters to the driver
-
 
 	//Micro step resolution is selected by MRES register instead of MS1,MS2 physical pins
 	tmc_write(0x00,GCONF,microstep_set_from_softwer);
@@ -55,8 +49,8 @@ int main(void)
 	tmc_write(0x00,CHOPCONF,native_256_microstep_enable);
 	_delay_ms(100);
 	//Set the stall detection window!
-	tmc_write(0x00,TCOOLTHRS,2000);		//????
-	_delay_ms(100);										//most lett hozzáadva 1114!
+	tmc_write(0x00,TCOOLTHRS,2000);		
+	_delay_ms(100);										
 	tmc_write(0x00,SGTHRS,50);
 	_delay_ms(100);
 	
@@ -64,12 +58,12 @@ int main(void)
 	default_position_led();
     
 	user_interface_init();
-	
 	while(1)
     {	
-
-		//_delay_ms(1000);
+		
 		motor_start_operation();
+		_delay_ms(400);
+		
 	}
 	return 0;
 }
