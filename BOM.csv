@@ -1,0 +1,44 @@
+Id;Designator;Footprint;Quantity;Designation;Supplier and ref
+1;TP_data;TestPoint_Pad_D1.5mm;1;SPI_data;~
+2;R5B3,R3B2,R6B3,R1B1,R2B1,R4B2;R_0805_2012Metric_Pad1.20x1.40mm_HandSolder;6;20k;TME, RC0805FR-0720K
+3;Q3;TO-252-2;1;IRFR9024;TME, IRFR9024PBF
+4;C3_dec1,C5_dec1,C2_dec1,C1_dec1,C4_dec1;C_0805_2012Metric_Pad1.18x1.45mm_HandSolder;5;100n;RET, CC0805KRX7R8BB104
+5;R8,R13,R1,R14,R10,R_pgood1,R9,R2,R11,R12,R3;R_0805_2012Metric_Pad1.20x1.40mm_HandSolder;11;330;RET,  RC0805FR-07330RL 
+6;C1,C3,C2;C_0805_2012Metric_Pad1.18x1.45mm_HandSolder;3;1u;~
+7;Mode;PinHeader_1x03_P2.54mm_Vertical;1;Mode_selection;~
+8;U5;MODULE_TMC2209_SILENTSTEPSTICK;1;TMC2209_SILENTSTEPSTICK;HESTORE, TMC2209-M-V3
+9;TP_diag;TestPoint_Pad_D1.5mm;1;diag;~
+10;J3;PinHeader_1x06_P2.54mm_Vertical;1;Extra_pin;~
+11;U2;TQFP-48_7x7mm_P0.5mm;1;AVR128DB48x-xPT;TME, AVR32DB48-I/PT
+12;RFB1,R6,R7,R_MOS1;R_0805_2012Metric_Pad1.20x1.40mm_HandSolder;4;10K;RET, RC0805FR-0710KL 
+13;InputVoltage;TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal;1;Vin;~
+14;Encoder;PinHeader_1x04_P2.54mm_Vertical;1;Encoder1;~
+15;TP_clk;TestPoint_Pad_D1.5mm;1;SPI_clk;~
+16;Dir;PinHeader_1x03_P2.54mm_Vertical;1;Direction_select;~
+17;TP_ss;TestPoint_Pad_D1.5mm;1;SPI_ss;~
+18;D3;LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder;1;LED;~
+19;TP_index;TestPoint_Pad_D1.5mm;1;index;~
+20;U4;SOIC-8_3.9x4.9mm_P1.27mm;1;TPS5410;RET, TPS5410DR
+21;Motor;TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal;1;Motor;~
+22;U6;SOIC-14_3.9x8.7mm_P1.27mm;1;74HC14;RET, SN74HC14DR
+23;Leds;PinHeader_1x04_P2.54mm_Vertical;1;Leds;~
+24;UPDI;PinHeader_2x05_P1.27mm_Vertical_SMD;1;~;~
+25;D1;D_SMA;1;SK16;TME, SK16-DIO
+26;R_MS2,R_MS1;R_0805_2012Metric_Pad1.20x1.40mm_HandSolder;2;10k;RET, RC0805FR-0710KL 
+27;D2;D_MiniMELF;1;D_Zener;HESTORE, BZV55C9V1
+28;Q2,Q1;SOT-23;2;MMBT3906;RET, MMBT3906LT1G
+29;Buttons;PinHeader_1x04_P2.54mm_Vertical;1;Buttons;~
+30;U3;SOIC-16_3.9x9.9mm_P1.27mm;1;74HC595;RET, SN74HC595DR
+31;TP_start;TestPoint_Pad_D1.5mm;1;start;~
+32;Cboot1;C_0805_2012Metric_Pad1.18x1.45mm_HandSolder;1;0.01u;RET,  NMC0805X7R103K50TRPF 
+33;TP_stop;TestPoint_Pad_D1.5mm;1;stop;~
+34;RFB2;R_0805_2012Metric_Pad1.20x1.40mm_HandSolder;1;3.3K;RET,  RC0805FR-073K3L 
+35;TP_uart;TestPoint_Pad_D1.5mm;1;TMC_uart;~
+36;TP_seg2;TestPoint_Pad_D1.5mm;1;Seg2;~
+37;R4;R_0805_2012Metric_Pad1.20x1.40mm_HandSolder;1;1k;TME, RC0805FR-071K
+38;Cin1;C_0805_2012Metric_Pad1.18x1.45mm_HandSolder;1;4.7u;TME, CL21A475KAQNNNG
+39;Cout1;C_0805_2012Metric_Pad1.18x1.45mm_HandSolder;1;22u;RET, GRM21BR61A476ME15L
+40;TP_seg1;TestPoint_Pad_D1.5mm;1;Seg1;~
+41;L1;L_Sunlord_SWRB1207S;1;100u;TME, DR127-101-R
+42;TP_latch;TestPoint_Pad_D1.5mm;1;latch;~
+43;DS1;HDSP5621;1;HDSP-5621;RET,  HDSP-5621 
