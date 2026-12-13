@@ -14,11 +14,13 @@
 #include "user.h"
 
 //////////////////////////////////////////////////////////////////////////
-uint32_t microstep_set_from_softwer  = 0x0181;			//385
-uint32_t native_256_microstep_enable = 0x10010053;		//268501075
+uint32_t microstep_set_from_softwer_and_usart_enable	= 0x01C1;			//449
+uint32_t native_256_microstep_enable					= 0x10010053;		//268501075
+uint32_t irun_set_to_31									= 0x1F1F;
 //////////////////////////////////////////////////////////////////////////
 
-
+uint32_t kacsi = 0;
+uint8_t cnt = 0;
 int main(void)
 {
 	//Disable global interrupts
@@ -43,8 +45,11 @@ int main(void)
 
 	//Write in the required parameters to the driver
 
+	//Set the IHOLD_IRUN register to be equal with the default value of IRUN (1F)
+	tmc_write(0x00,IHOLD_IRUN,irun_set_to_31);
+	_delay_ms(100);
 	//Micro step resolution is selected by MRES register instead of MS1,MS2 physical pins
-	tmc_write(0x00,GCONF,microstep_set_from_softwer);
+	tmc_write(0x00,GCONF,microstep_set_from_softwer_and_usart_enable);
 	_delay_ms(100);
 	tmc_write(0x00,CHOPCONF,native_256_microstep_enable);
 	_delay_ms(100);
@@ -58,12 +63,13 @@ int main(void)
 	default_position_led();
     
 	user_interface_init();
+
+	
+
 	while(1)
     {	
-		
 		motor_start_operation();
 		_delay_ms(400);
-		
 	}
 	return 0;
 }
