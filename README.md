@@ -3,7 +3,7 @@ Elektromechanikus osztófej tervezése és megépítése marógéphez
 
 - **Mikrovezérlő:** AVR32DB48
 - **Fejlesztőkörnyezet:** Atmel Studio 7.0
-- **Rendszer órajel:** 4 MHz
+- **Rendszerórajel:** 4 MHz
 
 ## Modulok
 
