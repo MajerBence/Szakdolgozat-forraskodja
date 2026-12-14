@@ -188,7 +188,6 @@ bool motor_error_handler(void)
 {
 	//If an error occur or not, we reset the feedback signals back to false!
 
-	//modisítva >= --> == 11.16
 	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
 	{
 		if (step_counter_for_error_handler >= 2048 && (feedback_flag & MOTOR_INDEX))
@@ -224,7 +223,7 @@ void motor_start_operation(void)
 	motor_step_index = 0;
     completed_steps = 0;
     sent_steps_finished_flag = 0;
-	step_counter_for_error_handler = 0;										//11.23!
+	step_counter_for_error_handler = 0;										
 
 	//Select the dividing number with the encoder, and display it
 	do
@@ -283,12 +282,6 @@ void motor_start_operation(void)
 						break;
 					}
 
-					if (completed_steps >= motor.calculated_steps[motor_step_index])
-					{
-						motor_pulsegeneration_stop();
-						sent_steps_finished_flag = 1;
-					}
-
 					if (sent_steps_finished_flag)
 					{
 						waite_position_led();
@@ -326,22 +319,16 @@ void motor_start_operation(void)
 	error_occured = false;
 }
 
-
-
-void debugg_porpouse()
-{
-	motor_latch_enable();
-	_delay_ms(500);
-	motor_pulsegeneration_start();
-}
-
-
-
 ISR(TCA0_CMP0_vect)
 {
 	TCA0.SINGLE.INTFLAGS = TCA_SINGLE_CMP0_bm;
 	completed_steps++;
 	step_counter_for_error_handler++;
+	if (completed_steps == motor.calculated_steps[motor_step_index])
+	{
+		motor_pulsegeneration_stop();
+		sent_steps_finished_flag = 1;
+	}
 	
 }
 
@@ -354,4 +341,22 @@ ISR(PORTE_PORT_vect)
 	 }
 	feedback_flag |= VPORTE.INTFLAGS & (MOTOR_DIAGNOSTIC | MOTOR_INDEX);
 	VPORTE.INTFLAGS = MOTOR_DIAGNOSTIC | MOTOR_INDEX;	
+}
+
+
+volatile static uint8_t sg_register_read[1000] = {0};
+
+void debugg_porpouse()
+{
+	
+	static uint8_t counter = 0;
+	motor_latch_enable();
+	motor_pulsegeneration_start();
+	sg_register_read[counter] = tmc_read(0x00,SG_RESULT);
+	if(feedback_flag & MOTOR_DIAGNOSTIC)
+	{
+		motor_pulsegeneration_stop();
+		feedback_flag = 0;
+	}
+	counter++;
 }
