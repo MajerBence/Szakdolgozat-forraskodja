@@ -343,15 +343,17 @@ ISR(PORTE_PORT_vect)
 	VPORTE.INTFLAGS = MOTOR_DIAGNOSTIC | MOTOR_INDEX;	
 }
 
-
 volatile static uint8_t sg_register_read[1000] = {0};
+void sg_result_read(void)
+{	
+	static uint16_t counter = 0;
 
-void debugg_porpouse()
-{
+	if (counter == 0)
+	{
+		motor_latch_enable();
+		motor_pulsegeneration_start();
+	}
 	
-	static uint8_t counter = 0;
-	motor_latch_enable();
-	motor_pulsegeneration_start();
 	sg_register_read[counter] = tmc_read(0x00,SG_RESULT);
 	if(feedback_flag & MOTOR_DIAGNOSTIC)
 	{
